@@ -1,0 +1,24 @@
+[Unit]
+Description=Telegram bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Working@Directory=/root/coach_bot
+cat << 'EOF' >> /etc/systemd/system/tgbot.service
+[Unit]
+Description=Telegram bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Working@Directory=/root
+
+ExecStart=/root/venv/bin/python couch
+Restart=always
+RestartSec=5
+
+[Install]
+Wantedby=multi-user.target
